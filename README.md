@@ -35,6 +35,18 @@ API liveness covers the process. Database and worker readiness are reported sepa
 
 ## Database setup
 
+### Run the full stack in Docker
+
+Copy `.env.example` to `.env` on a fresh checkout. The public Supabase project URL is prefilled. Supply the shared project's backend-only PostgreSQL Session Pooler `DATABASE_URL` with TLS. Keep the password and any privileged API keys in local configuration.
+
+For development operator sign-in, set `NEXT_PUBLIC_OPERATOR_MODE=true` and a local `WORKFLOW_ADMIN_TOKEN` of at least 32 characters. Enable the feature flags you need, such as `FEATURE_JOB_ANALYSIS=true`. For Supabase Auth mode, configure Auth and its publishable key as described in the [application management review](docs/reports/M41_M45_INTEGRATION_REVIEW.md).
+
+```powershell
+docker compose -f compose.yaml -f compose.full.yaml up --build --wait
+```
+
+Open the [frontend](http://127.0.0.1:3000) and check [API readiness](http://127.0.0.1:8000/ready) for the database connection and worker heartbeat. The override starts the API, worker, and frontend together. It uses one `DATABASE_URL` for both backend services and never runs hosted migrations on startup. Free ports 3000 and 8000 before starting this stack.
+
 Hosted Supabase supplies the primary PostgreSQL database. The API and tests work with empty Supabase settings. For hosted database configuration, copy the endpoint from the Supabase Connect panel and set the backend-only DATABASE_URL in .env with TLS enabled. Use sslmode=verify-full and the Supabase CA for hostname and certificate verification. See the [database architecture](docs/architecture/database-architecture.md) for details.
 
 For optional local development, install the Supabase CLI and run:

@@ -1,0 +1,24 @@
+# Run with docker compose -f compose.yaml -f compose.full.yaml up --build --wait
+# The database lives in Supabase. Both backend services use the same runtime URL.
+x-shared-database: &shared-database
+  DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the local .env file}
+  DB_CONNECTION_MODE: ${DB_CONNECTION_MODE:-session_pooler}
+  SUPABASE_URL: ${SUPABASE_URL:-https://sighwmzgvxeojmlmucst.supabase.co}
+  WORKER_ENABLED: "true"
+
+services:
+  api:
+    environment:
+      <<: *shared-database
+  worker:
+    profiles: !reset []
+    environment:
+      <<: *shared-database
+    depends_on:
+      api:
+        condition: service_healthy
+  web:
+    profiles: !reset []
+    build:
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL:-https://sighwmzgvxeojmlmucst.supabase.co}
