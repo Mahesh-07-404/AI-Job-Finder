@@ -4,7 +4,7 @@ Local-first application for evidence-backed recruitment intelligence. Start with
 
 ## Run locally
 
-Use Python 3.12, uv 0.13.13, Node.js 22.13+ and pnpm 11.25.0. Run from the repository root.
+Use Python 3.12, uv 0.13.13, Node.js 22.13+ and pnpm 11.29.0. Run from the repository root.
 
 ```sh
 uv sync --locked
