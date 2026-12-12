@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "decision": "blocked",
+  "gates": [
+    {
+      "id": "functional",
+      "status": "blocked",
+      "reason": "Authenticated job analysis, contact reporting and other legacy operator-only paths remain outside the public surface."
+    },
+    {
+      "id": "evidence",
+      "status": "fixture_verified",
+      "reason": "Local citations, source policy and report fixtures passed. Current real-world source accuracy is unverified."
+    },
+    {
+      "id": "verification",
+      "status": "fixture_verified",
+      "reason": "Strict ownership and mailbox verification gold cases passed. Live licensed mailbox validation remains unverified."
+    },
+    {
+      "id": "ai",
+      "status": "fixture_verified",
+      "reason": "Typed proposals and tool allowlist cases passed. Live provider calibration remains open."
+    },
+    {
+      "id": "security",
+      "status": "blocked",
+      "reason": "A hosted-authenticated assessment, deployment-specific review and final frontend content security policy are pending."
+    },
+    {
+      "id": "privacy",
+      "status": "blocked",
+      "reason": "Live private Storage and hosted access isolation are unverified; data lifecycle coverage remains incomplete."
+    },
+    {
+      "id": "performance",
+      "status": "fixture_verified",
+      "reason": "Discovery ranking improved with identical results; API, database and mixed-load production targets are unset."
+    },
+    {
+      "id": "cost",
+      "status": "blocked",
+      "reason": "Bounded fixture budgets exist; live provider usage and paid-provider reconciliation are incomplete."
+    },
+    {
+      "id": "deployment",
+      "status": "blocked",
+      "reason": "Local build validation is separate from an approved staging target and configured repository protection."
+    },
+    {
+      "id": "recovery",
+      "status": "fixture_verified",
+      "reason": "Disposable recovery can be rehearsed; hosted database, Storage and disaster recovery targets remain unverified."
+    },
+    {
+      "id": "communication",
+      "status": "verified",
+      "reason": "Draft-only templates and manual tracking remain enforced; no automatic communication or application entry point is registered."
+    },
+    {
+      "id": "documentation",
+      "status": "fixture_verified",
+      "reason": "Local operating and recovery instructions are documented; deployment-owner sign-off remains open."
+    }
+  ]
+}

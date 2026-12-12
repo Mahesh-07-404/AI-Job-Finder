@@ -1,0 +1,79 @@
+groups:
+  - name: hiring-intelligence
+    rules:
+      - alert: ApiHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status_class="5xx"}[5m]))
+            /
+          clamp_min(sum(rate(http_requests_total[5m])), 0.001)
+            > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: API 5xx ratio above 5% for ten minutes.
+      - alert: ApiUnavailable
+        expr: up{job="api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: The API metrics endpoint has been unreachable.
+      - alert: WorkerUnavailable
+        expr: up{job="worker"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: The worker metrics endpoint has been unreachable.
+      - alert: WorkflowFailures
+        expr: |
+          sum(rate(workflow_runs_total{status=~"failed|timed_out"}[15m])) > 0.2
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Terminal workflow failures are sustained.
+      - alert: WorkflowQueueBacklog
+        expr: max(workflow_queue_depth) > 25
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: The workflow queue has a sustained backlog.
+      - alert: DatabasePoolSaturated
+        expr: max(database_pool_connections{state="overflow"}) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: The database pool is using overflow connections.
+      - alert: BudgetExhaustionSpike
+        expr: increase(budget_exhaustions_total[30m]) > 3
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: Multiple workflow runs exhausted their budget.
+      - alert: DatabaseErrorRate
+        expr: sum(rate(database_errors_total[15m])) > 0.1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Database errors are sustained.
+
+      - alert: ApiHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: API p95 latency exceeds one second.
+      - alert: ExcessiveTaskQueueDelay
+        expr: histogram_quantile(0.95, sum by (le) (rate(task_queue_wait_seconds_bucket[5m]))) > 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Task p95 queue delay exceeds twenty seconds.

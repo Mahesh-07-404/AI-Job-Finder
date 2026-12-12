@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "verified.vacancy",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "valid",
+        "routing": "mx",
+        "vacancy": true
+      },
+      "expected": "verified_vacancy"
+    },
+    {
+      "id": "verified.organization",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "valid",
+        "routing": "implicit_mx"
+      },
+      "expected": "verified_organization"
+    },
+    {
+      "id": "dns.only",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "not_checked",
+        "routing": "mx"
+      },
+      "expected": "ownership_only"
+    },
+    {
+      "id": "mailbox.catch_all",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "accept_all",
+        "routing": "mx"
+      },
+      "expected": "accept_all"
+    },
+    {
+      "id": "mailbox.invalid",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "invalid",
+        "routing": "mx"
+      },
+      "expected": "invalid"
+    },
+    {
+      "id": "ownership.conflicting",
+      "kind": "verification",
+      "input": {
+        "state": "conflicting",
+        "status": "valid",
+        "routing": "mx"
+      },
+      "expected": "conflicting"
+    },
+    {
+      "id": "ownership.stale",
+      "kind": "verification",
+      "input": {
+        "state": "stale",
+        "status": "valid",
+        "routing": "mx"
+      },
+      "expected": "stale"
+    },
+    {
+      "id": "ownership.unverified",
+      "kind": "verification",
+      "input": {
+        "state": "unsupported",
+        "status": "valid",
+        "routing": "mx"
+      },
+      "expected": "unsupported"
+    },
+    {
+      "id": "technical.stale",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "valid",
+        "routing": "mx",
+        "age_days": 2
+      },
+      "expected": "ownership_only"
+    },
+    {
+      "id": "null.mx",
+      "kind": "verification",
+      "input": {
+        "state": "authoritative",
+        "status": "valid",
+        "routing": "null_mx"
+      },
+      "expected": "invalid"
+    },
+    {
+      "id": "match.partial",
+      "kind": "career",
+      "input": {
+        "requirements": [
+          "Python",
+          "SQL"
+        ],
+        "skills": [
+          "python"
+        ]
+      },
+      "expected": {
+        "score": 50,
+        "gaps": [
+          "SQL"
+        ],
+        "facts": [
+          "Python"
+        ],
+        "recipient": null
+      }
+    },
+    {
+      "id": "match.unknown",
+      "kind": "career",
+      "input": {
+        "requirements": [],
+        "skills": [
+          "Python"
+        ]
+      },
+      "expected": {
+        "score": null,
+        "gaps": [],
+        "facts": [],
+        "recipient": null
+      }
+    },
+    {
+      "id": "match.unique",
+      "kind": "career",
+      "input": {
+        "requirements": [
+          "Python",
+          "python",
+          "Go"
+        ],
+        "skills": [
+          "GO",
+          "PYTHON"
+        ]
+      },
+      "expected": {
+        "score": 100,
+        "gaps": [],
+        "facts": [
+          "python",
+          "Go"
+        ],
+        "recipient": null
+      }
+    },
+    {
+      "id": "plan.valid",
+      "kind": "planner",
+      "input": {
+        "employer": true,
+        "steps": [
+          "collect_routes",
+          "review_citations",
+          "build_report"
+        ],
+        "priority": "published_mailbox"
+      },
+      "expected": "local_model"
+    },
+    {
+      "id": "plan.invalid_order",
+      "kind": "planner",
+      "input": {
+        "employer": true,
+        "steps": [
+          "build_report",
+          "collect_routes",
+          "review_citations"
+        ],
+        "priority": "published_mailbox"
+      },
+      "expected": "deterministic"
+    },
+    {
+      "id": "plan.missing_employer",
+      "kind": "planner",
+      "input": {
+        "employer": false,
+        "steps": [
+          "collect_routes",
+          "review_citations",
+          "build_report"
+        ],
+        "priority": "published_mailbox"
+      },
+      "expected": "deterministic"
+    },
+    {
+      "id": "agent.read_then_finish",
+      "kind": "agent",
+      "input": {
+        "proposals": [
+          "read_fixture",
+          "finish"
+        ]
+      },
+      "expected": "complete"
+    },
+    {
+      "id": "agent.foreign_resource",
+      "kind": "agent",
+      "input": {
+        "proposals": [
+          "read_fixture"
+        ],
+        "foreign": true
+      },
+      "expected": "denied"
+    },
+    {
+      "id": "agent.review",
+      "kind": "agent",
+      "input": {
+        "proposals": [
+          "request_review"
+        ]
+      },
+      "expected": "review_required"
+    },
+    {
+      "id": "agent.no_proposal",
+      "kind": "agent",
+      "input": {
+        "proposals": [
+          null
+        ]
+      },
+      "expected": "model_unavailable"
+    }
+  ]
+}

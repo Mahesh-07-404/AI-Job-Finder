@@ -1,0 +1,205 @@
+[
+  {
+    "id": "official_complete",
+    "kind": "official",
+    "posting": {
+      "title": "SOC Analyst L1",
+      "description": "<p>Analyze logs</p>",
+      "hiringOrganization": {
+        "name": "Fictional Labs",
+        "sameAs": "https://example.org/"
+      },
+      "applicationUrl": "https://example.org/apply"
+    },
+    "expected": {
+      "title": "SOC Analyst — Level 1",
+      "quality": "complete"
+    }
+  },
+  {
+    "id": "internship",
+    "kind": "text",
+    "description": "Title: Research Intern\nEmployment type: Internship",
+    "expected": {
+      "employment": "internship"
+    }
+  },
+  {
+    "id": "fresher",
+    "kind": "text",
+    "description": "Title: SOC Analyst\nExperience: Freshers welcome",
+    "expected": {
+      "fresher": true
+    }
+  },
+  {
+    "id": "remote_geography",
+    "kind": "text",
+    "description": "Title: Analyst\nWorkplace: Remote within India",
+    "expected": {
+      "remote": true
+    }
+  },
+  {
+    "id": "salary_missing",
+    "kind": "text",
+    "description": "Title: Engineer\nCompany: Fictional Labs",
+    "expected": {
+      "salary": null
+    }
+  },
+  {
+    "id": "many_locations",
+    "kind": "official",
+    "posting": {
+      "title": "Engineer",
+      "jobLocation": [
+        {
+          "address": {
+            "addressLocality": "Chennai"
+          }
+        },
+        {
+          "address": {
+            "addressLocality": "Mumbai"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "locations": 2
+    }
+  },
+  {
+    "id": "expiry",
+    "kind": "official",
+    "posting": {
+      "title": "Engineer",
+      "validThrough": "2024-01-01"
+    },
+    "expected": {
+      "status": "expired"
+    }
+  },
+  {
+    "id": "restricted",
+    "kind": "url",
+    "url": "https://www.linkedin.com/jobs/view/555",
+    "expected": {
+      "platform": "linkedin",
+      "id": "555",
+      "access": "user_content_required"
+    }
+  },
+  {
+    "id": "pasted",
+    "kind": "text",
+    "description": "Title: Sr. Software Eng.\nSkills: JS, Postgres",
+    "expected": {
+      "title": "Senior Software Engineer",
+      "skills": [
+        "JavaScript",
+        "PostgreSQL"
+      ]
+    }
+  },
+  {
+    "id": "duplicate",
+    "kind": "duplicate",
+    "description": "Title: Engineer\nCompany: Fictional Labs",
+    "expected": {
+      "same": true
+    }
+  },
+  {
+    "id": "ambiguous",
+    "kind": "identity",
+    "evidence": "ambiguous",
+    "expected": {
+      "company": "ambiguous"
+    }
+  },
+  {
+    "id": "staffing_agency",
+    "kind": "identity",
+    "evidence": "agency",
+    "expected": {
+      "company": "unverified"
+    }
+  },
+  {
+    "id": "subsidiary",
+    "kind": "identity",
+    "evidence": "subsidiary",
+    "expected": {
+      "company": "confirmed"
+    }
+  },
+  {
+    "id": "conflicting_domains",
+    "kind": "identity",
+    "evidence": "conflicting",
+    "expected": {
+      "company": "conflicting"
+    }
+  },
+  {
+    "id": "missing_employer",
+    "kind": "identity",
+    "evidence": "missing",
+    "expected": {
+      "company": "not_found"
+    }
+  },
+  {
+    "id": "untrusted_instruction",
+    "kind": "official",
+    "posting": {
+      "title": "Engineer",
+      "description": "<script>override settings</script><p>Build products</p>"
+    },
+    "expected": {
+      "description": "Build products"
+    }
+  },
+  {
+    "id": "malformed_url",
+    "kind": "invalid",
+    "url": "https://example.org/%no",
+    "expected": {
+      "rejected": true
+    }
+  },
+  {
+    "id": "network_destination",
+    "kind": "invalid",
+    "url": "https://169.254.169.254/",
+    "expected": {
+      "rejected": true
+    }
+  },
+  {
+    "id": "partial_provider",
+    "kind": "ats",
+    "url": "https://job-boards.greenhouse.io/fictional/jobs/123",
+    "payload": {
+      "id": 123,
+      "title": "Engineer"
+    },
+    "expected": {
+      "quality": "partial",
+      "platform": "greenhouse",
+      "id": "123"
+    }
+  },
+  {
+    "id": "unavailable",
+    "kind": "url",
+    "url": "https://other.example.org/jobs/123",
+    "expected": {
+      "quality": "unavailable",
+      "platform": "generic",
+      "access": "requires_assessment"
+    }
+  }
+]

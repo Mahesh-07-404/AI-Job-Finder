@@ -1,0 +1,5 @@
+# Workflow contracts
+
+Domain-side models and the DiagnosticWorkflows port live under sdk/workflows. Definitions have positive versioning, a bounded dependency graph and explicit registered task references. They reject missing dependencies and cycles before submission. The diagnostic input is a bounded integer, every step returns a typed integer result, and the allowlisted final step sums completed branch results. Optional zero-input branch skipping demonstrates conditional execution.
+
+ResearchRun remains the business-level record. WorkflowRun has separate task snapshots and provides a compatible research status projection. No diagnostic persists fabricated research, claims or contacts. Future job research stages are input resolution and extraction, job normalization, company resolution, permitted evidence collection, responsibility and channel identification, evidence assessment, technical verification, strict eligibility and evidence-backed reporting. M34 owns that orchestration.

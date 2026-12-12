@@ -1,0 +1,1 @@
+"""Documented public ATS adapters."""

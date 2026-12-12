@@ -1,0 +1,45 @@
+{
+  "entity": [
+    {
+      "left": "Fiction Labs Pvt. Ltd.",
+      "right": "Fiction Labs",
+      "expected": "suggested"
+    },
+    {
+      "left": "Fiction Labs",
+      "right": "Fiction Research",
+      "expected": "unresolved"
+    },
+    {
+      "left": "Orchard Ops, Inc.",
+      "right": "Orchard Ops LLC",
+      "expected": "suggested"
+    }
+  ],
+  "route": [
+    {
+      "case": "fresh_exact",
+      "expected": "application_fallback"
+    },
+    {
+      "case": "stale",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case": "wrong_employer",
+      "expected": "ineligible"
+    },
+    {
+      "case": "wrong_vacancy",
+      "expected": "ineligible"
+    },
+    {
+      "case": "unrelated_host",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case": "wrong_intent",
+      "expected": "insufficient_evidence"
+    }
+  ]
+}

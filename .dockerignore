@@ -1,0 +1,17 @@
+**
+!pyproject.toml
+!uv.lock
+!apps/
+!apps/**
+apps/web
+!sdk/
+!sdk/**
+**/__pycache__/
+
+!database/
+!database/**
+
+!engines/
+!engines/**
+!providers/
+!providers/**

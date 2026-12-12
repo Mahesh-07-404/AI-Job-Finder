@@ -1,0 +1,82 @@
+{
+  "classification": [
+    {
+      "title": "SOC Analyst",
+      "department": "cybersecurity",
+      "specialization": "soc_analysis"
+    },
+    {
+      "title": "Security Engineer",
+      "department": "cybersecurity",
+      "specialization": "security_engineering"
+    },
+    {
+      "title": "Junior Java Developer",
+      "department": "software_development",
+      "specialization": "software_development",
+      "seniority": "junior"
+    },
+    {
+      "title": "DevSecOps Engineer",
+      "department": "unknown",
+      "specialization": "devsecops"
+    },
+    {
+      "title": "AI Security Researcher",
+      "department": "unknown",
+      "specialization": "ai_security_research"
+    },
+    {
+      "title": "Data Engineer",
+      "department": "data_science",
+      "specialization": "data_engineering"
+    },
+    {
+      "title": "Technical Product Manager",
+      "department": "product_management",
+      "specialization": "product"
+    },
+    {
+      "title": "Technical Consultant",
+      "department": "unknown"
+    }
+  ],
+  "search": [
+    "official_domain_filter",
+    "duplicate_results",
+    "empty_results",
+    "rate_limited",
+    "service_unavailable",
+    "private_destination"
+  ],
+  "web": [
+    "structured_metadata",
+    "official_page",
+    "missing_main_content",
+    "conflicting_metadata",
+    "oversized_body",
+    "inert_instructions"
+  ],
+  "document": [
+    "text_pdf",
+    "scanned_pdf",
+    "docx_table",
+    "utf8_text",
+    "invalid_json",
+    "unsupported_file",
+    "malformed_docx",
+    "oversized_file"
+  ],
+  "evidence": [
+    "direct_first_party",
+    "unknown",
+    "contradictory",
+    "stale",
+    "duplicate_content",
+    "syndicated_mirror",
+    "user_provided",
+    "discovery_hit_only",
+    "historical",
+    "claim_scope_mismatch"
+  ]
+}

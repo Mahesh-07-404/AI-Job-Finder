@@ -1,0 +1,237 @@
+name: hiring-intelligence
+x-workflow-environment: &workflow_environment
+  APP_ENV: '${APP_ENV:-development}'
+  SECURITY_REQUIRE_HTTPS: '${SECURITY_REQUIRE_HTTPS:-true}'
+  SECURITY_TRUSTED_PROXIES: '${SECURITY_TRUSTED_PROXIES:-[]}'
+  SECURITY_ALLOWED_ORIGINS: '${SECURITY_ALLOWED_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}'
+  SUPABASE_AUTH_ENABLED: '${SUPABASE_AUTH_ENABLED:-false}'
+  SUPABASE_PUBLISHABLE_KEY: '${SUPABASE_PUBLISHABLE_KEY:-}'
+  SUPABASE_AUTH_ALGORITHMS: '${SUPABASE_AUTH_ALGORITHMS:-["ES256","RS256","HS256"]}'
+  DATABASE_URL: ${DATABASE_URL:-}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-2}
+  DB_CONNECTION_MODE: ${DB_CONNECTION_MODE:-session_pooler}
+  WORKER_ENABLED: ${WORKER_ENABLED:-false}
+
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+  WORKFLOW_MAX_CONCURRENT_RUNS: ${WORKFLOW_MAX_CONCURRENT_RUNS:-3}
+  WORKFLOW_MAX_PARALLEL_STEPS: ${WORKFLOW_MAX_PARALLEL_STEPS:-2}
+  WORKFLOW_TIMEOUT_SECONDS: ${WORKFLOW_TIMEOUT_SECONDS:-300}
+  TASK_MAX_ATTEMPTS: ${TASK_MAX_ATTEMPTS:-3}
+  TASK_RETRY_BASE_DELAY_SECONDS: ${TASK_RETRY_BASE_DELAY_SECONDS:-5}
+  TASK_TIMEOUT_SECONDS: ${TASK_TIMEOUT_SECONDS:-180}
+  WORKER_POLL_INTERVAL_SECONDS: ${WORKER_POLL_INTERVAL_SECONDS:-3}
+  WORKER_LEASE_SECONDS: ${WORKER_LEASE_SECONDS:-120}
+  WORKER_HEARTBEAT_SECONDS: ${WORKER_HEARTBEAT_SECONDS:-30}
+  TASK_RETRY_MAX_DELAY_SECONDS: ${TASK_RETRY_MAX_DELAY_SECONDS:-120}
+  RESEARCH_MAX_REQUESTS: ${RESEARCH_MAX_REQUESTS:-30}
+  RESEARCH_MAX_SOURCES: ${RESEARCH_MAX_SOURCES:-20}
+  RESEARCH_MAX_TOKENS: ${RESEARCH_MAX_TOKENS:-20000}
+  RESEARCH_MAX_DURATION_SECONDS: ${RESEARCH_MAX_DURATION_SECONDS:-120}
+  RESEARCH_MAX_COST_USD: ${RESEARCH_MAX_COST_USD:-0.10}
+  RESEARCH_MAX_RETRIES: ${RESEARCH_MAX_RETRIES:-2}
+  FEATURE_JOB_ANALYSIS: '${FEATURE_JOB_ANALYSIS:-false}'
+  FEATURE_COMPANY_RESOLUTION: '${FEATURE_COMPANY_RESOLUTION:-false}'
+  JOB_APPROVED_CAREERS_HOSTS: '${JOB_APPROVED_CAREERS_HOSTS:-[]}'
+  SECURITY_ALLOW_EXTERNAL_PROVIDERS: '${SECURITY_ALLOW_EXTERNAL_PROVIDERS:-false}'
+  JOB_REQUEST_TIMEOUT_SECONDS: '${JOB_REQUEST_TIMEOUT_SECONDS:-20}'
+  JOB_MAX_RESPONSE_BYTES: '${JOB_MAX_RESPONSE_BYTES:-1000000}'
+  JOB_MAX_REDIRECTS: '${JOB_MAX_REDIRECTS:-3}'
+  JOB_MAX_CONCURRENT_REQUESTS: '${JOB_MAX_CONCURRENT_REQUESTS:-3}'
+  JOB_SOURCE_CACHE_TTL_SECONDS: '${JOB_SOURCE_CACHE_TTL_SECONDS:-0}'
+  JOB_ANALYSIS_TIMEOUT_SECONDS: '${JOB_ANALYSIS_TIMEOUT_SECONDS:-120}'
+  FEATURE_ROLE_CLASSIFICATION: '${FEATURE_ROLE_CLASSIFICATION:-false}'
+  FEATURE_COMPANY_RESEARCH: '${FEATURE_COMPANY_RESEARCH:-false}'
+  FEATURE_EVIDENCE_ASSESSMENT: '${FEATURE_EVIDENCE_ASSESSMENT:-false}'
+  FEATURE_DOCUMENT_PROCESSING: '${FEATURE_DOCUMENT_PROCESSING:-false}'
+  RESEARCH_ENABLED: '${RESEARCH_ENABLED:-false}'
+  SEARCH_PROVIDER: '${SEARCH_PROVIDER:-}'
+  SEARCH_MAX_QUERIES_PER_RUN: '${SEARCH_MAX_QUERIES_PER_RUN:-3}'
+  SEARCH_MAX_RESULTS: '${SEARCH_MAX_RESULTS:-10}'
+  SEARCH_TIMEOUT_SECONDS: '${SEARCH_TIMEOUT_SECONDS:-20}'
+  BRAVE_SEARCH_API_KEY: '${BRAVE_SEARCH_API_KEY:-}'
+  TAVILY_API_KEY: '${TAVILY_API_KEY:-}'
+  WEB_EXTRACTION_ENABLED: '${WEB_EXTRACTION_ENABLED:-false}'
+  WEB_APPROVED_HOSTS: '${WEB_APPROVED_HOSTS:-[]}'
+  WEB_MAX_RESPONSE_BYTES: '${WEB_MAX_RESPONSE_BYTES:-5000000}'
+  WEB_MAX_REDIRECTS: '${WEB_MAX_REDIRECTS:-3}'
+  WEB_MAX_CONCURRENT_REQUESTS: '${WEB_MAX_CONCURRENT_REQUESTS:-3}'
+  WEB_REQUEST_TIMEOUT_SECONDS: '${WEB_REQUEST_TIMEOUT_SECONDS:-20}'
+  STORAGE_ENABLED: '${STORAGE_ENABLED:-false}'
+  STORAGE_MAX_PAGES: '${STORAGE_MAX_PAGES:-100}'
+  STORAGE_PROCESSING_TIMEOUT_SECONDS: '${STORAGE_PROCESSING_TIMEOUT_SECONDS:-60}'
+  STORAGE_MAX_FILE_SIZE_MB: '${STORAGE_MAX_FILE_SIZE_MB:-10}'
+  STORAGE_ALLOWED_FILE_TYPES: '${STORAGE_ALLOWED_FILE_TYPES:-pdf,docx,txt}'
+  SUPABASE_URL: '${SUPABASE_URL:-}'
+  SUPABASE_SECRET_KEY: '${SUPABASE_SECRET_KEY:-}'
+  SUPABASE_STORAGE_BUCKET: '${SUPABASE_STORAGE_BUCKET:-}'
+  FEATURE_ENTITY_RESOLUTION: '${FEATURE_ENTITY_RESOLUTION:-false}'
+  FEATURE_KNOWLEDGE_RETRIEVAL: '${FEATURE_KNOWLEDGE_RETRIEVAL:-false}'
+  FEATURE_COMPANY_INTELLIGENCE: '${FEATURE_COMPANY_INTELLIGENCE:-false}'
+  FEATURE_RECRUITMENT_RESPONSIBILITY: '${FEATURE_RECRUITMENT_RESPONSIBILITY:-false}'
+  FEATURE_HIRING_RELEVANCE: '${FEATURE_HIRING_RELEVANCE:-false}'
+  EMBEDDING_PROVIDER: '${EMBEDDING_PROVIDER:-hash}'
+  EMBEDDING_MODEL: '${EMBEDDING_MODEL:-all-minilm}'
+  EMBEDDING_TIMEOUT_SECONDS: '${EMBEDDING_TIMEOUT_SECONDS:-30}'
+  RETRIEVAL_TOP_K: '${RETRIEVAL_TOP_K:-10}'
+  RETRIEVAL_MAX_CONTEXT_TOKENS: '${RETRIEVAL_MAX_CONTEXT_TOKENS:-2000}'
+  RESEARCH_RELEVANCE_WEIGHTS: '${RESEARCH_RELEVANCE_WEIGHTS:-}'
+  FEATURE_HIRING_GRAPH: '${FEATURE_HIRING_GRAPH:-false}'
+  FEATURE_RECRUITMENT_RANKING: '${FEATURE_RECRUITMENT_RANKING:-false}'
+  FEATURE_CONTACT_PROVIDERS: '${FEATURE_CONTACT_PROVIDERS:-false}'
+  FEATURE_PUBLISHED_CONTACT_DISCOVERY: '${FEATURE_PUBLISHED_CONTACT_DISCOVERY:-false}'
+  CONTACT_VERIFICATION_ENABLED: '${CONTACT_VERIFICATION_ENABLED:-false}'
+  CONTACT_VERIFICATION_PROVIDER: '${CONTACT_VERIFICATION_PROVIDER:-}'
+  CONTACT_VERIFICATION_TIMEOUT_SECONDS: '${CONTACT_VERIFICATION_TIMEOUT_SECONDS:-20}'
+  ZEROBOUNCE_API_KEY: '${ZEROBOUNCE_API_KEY:-}'
+  FEATURE_EMAIL_VALIDATION: '${FEATURE_EMAIL_VALIDATION:-false}'
+  FEATURE_CONTACT_REPORTING: '${FEATURE_CONTACT_REPORTING:-false}'
+  FEATURE_JOB_DISCOVERY: '${FEATURE_JOB_DISCOVERY:-false}'
+  FEATURE_CANDIDATE_INTELLIGENCE: '${FEATURE_CANDIDATE_INTELLIGENCE:-false}'
+  FEATURE_PROFILE_MATCHING: '${FEATURE_PROFILE_MATCHING:-false}'
+  FEATURE_IN_APP_MONITORING: '${FEATURE_IN_APP_MONITORING:-false}'
+  FEATURE_APPLICATION_TRACKING: '${FEATURE_APPLICATION_TRACKING:-false}'
+  FEATURE_CAREER_DRAFTS: '${FEATURE_CAREER_DRAFTS:-false}'
+  CAREER_DISCOVERY_INTERVAL_MINUTES: '${CAREER_DISCOVERY_INTERVAL_MINUTES:-0}'
+  FEATURE_AGENT_RESEARCH: '${FEATURE_AGENT_RESEARCH:-false}'
+  FEATURE_JOB_SOURCE_SYNC: '${FEATURE_JOB_SOURCE_SYNC:-false}'
+  JOB_APPROVED_GREENHOUSE_BOARDS: '${JOB_APPROVED_GREENHOUSE_BOARDS:-[]}'
+  FEATURE_AGENT_DIAGNOSTIC: '${FEATURE_AGENT_DIAGNOSTIC:-false}'
+  FEATURE_CONTACT_OWNERSHIP: '${FEATURE_CONTACT_OWNERSHIP:-false}'
+  HIRING_GRAPH_MAX_NODES: '${HIRING_GRAPH_MAX_NODES:-50}'
+  HIRING_GRAPH_MAX_DEPTH: '${HIRING_GRAPH_MAX_DEPTH:-3}'
+  RECRUITMENT_MAX_ROUTES: '${RECRUITMENT_MAX_ROUTES:-5}'
+  CONTACT_PROVIDER_TIMEOUT_SECONDS: '${CONTACT_PROVIDER_TIMEOUT_SECONDS:-20}'
+  CONTACT_DISCOVERY_MAX_SOURCES: '${CONTACT_DISCOVERY_MAX_SOURCES:-2}'
+  CONTACT_DISCOVERY_MAX_REQUESTS: '${CONTACT_DISCOVERY_MAX_REQUESTS:-8}'
+  CONTACT_APPROVED_HOSTS: '${CONTACT_APPROVED_HOSTS:-[]}'
+  # Observability is local-first: no telemetry leaves the host by default.
+  OBSERVABILITY_ENABLED: ${OBSERVABILITY_ENABLED:-true}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  METRICS_ENABLED: ${METRICS_ENABLED:-true}
+  METRICS_PATH: ${METRICS_PATH:-/metrics}
+  METRICS_TOKEN: ${METRICS_TOKEN:-}
+  TRACING_ENABLED: ${TRACING_ENABLED:-false}
+  OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-hiring-intelligence}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
+  OTEL_TRACE_SAMPLE_RATE: ${OTEL_TRACE_SAMPLE_RATE:-0.1}
+  OTEL_EXPORT_ALLOWED: ${OTEL_EXPORT_ALLOWED:-false}
+  AUDIT_LOG_ENABLED: ${AUDIT_LOG_ENABLED:-true}
+  MONITORING_ENABLED: ${MONITORING_ENABLED:-false}
+  METRICS_WORKER_HOST: ${METRICS_WORKER_HOST:-127.0.0.1}
+  METRICS_WORKER_PORT: ${METRICS_WORKER_PORT:-9101}
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    environment:
+      <<: *workflow_environment
+      DATABASE_URL: ${WORKFLOW_API_DATABASE_URL:-${DATABASE_URL:-}}
+      WORKFLOW_ADMIN_TOKEN: ${WORKFLOW_ADMIN_TOKEN:-}
+      APP_HOST: 0.0.0.0
+      SECURITY_ALLOW_PUBLIC_ACCESS: 'true'
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [ingress, backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  web:
+    profiles: [web]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+        NEXT_PUBLIC_OPERATOR_MODE: ${NEXT_PUBLIC_OPERATOR_MODE:-false}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [ingress]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  worker:
+    profiles: [worker]
+    image: hiring-intelligence-api:latest
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    command: ["python", "-m", "apps.worker"]
+    environment:
+      <<: *workflow_environment
+      METRICS_WORKER_HOST: 0.0.0.0
+    networks: [ingress, backend]
+    stop_grace_period: 210s
+    mem_limit: 512m
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${METRICS_RETENTION_DAYS:-15}d
+    volumes:
+      - ./infrastructure/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [backend, monitoring-ui]
+    mem_limit: 512m
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:11.3.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-local-development-only}
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false'
+    volumes:
+      - ./infrastructure/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks: [backend, monitoring-ui]
+    mem_limit: 256m
+  otel-collector:
+    profiles: [monitoring]
+    image: otel/opentelemetry-collector-contrib:0.115.1
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./infrastructure/monitoring/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+    networks: [backend]
+    mem_limit: 256m
+  tempo:
+    profiles: [monitoring]
+    image: grafana/tempo:2.6.1
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./infrastructure/monitoring/tempo/tempo.yaml:/etc/tempo.yaml:ro
+      - tempo-data:/var/tempo
+    networks: [backend]
+    mem_limit: 512m
+
+networks:
+  monitoring-ui:
+    driver: bridge
+  ingress:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  tempo-data:

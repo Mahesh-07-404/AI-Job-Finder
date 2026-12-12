@@ -1,0 +1,3 @@
+# Budget enforcement
+
+The service takes the configured M03 ResearchBudget and caps wall time with the workflow deadline. A single transaction reserves provider-request, source, token and Decimal cost limits before each attempt. It validates the cost currency and never raises the cap from request payloads. Concurrency and attempts are bounded by administrator settings and the validated graph. Retries cannot bypass reservations. Usage in the diagnostic snapshot is conservatively reserved usage, not measured provider usage. Duration is derived from execution timestamps. Budget exhaustion records an event and closes as partial when usable completed steps remain.

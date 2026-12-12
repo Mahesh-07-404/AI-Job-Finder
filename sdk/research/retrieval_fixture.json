@@ -1,0 +1,50 @@
+{
+  "documents": [
+    {
+      "id": "security",
+      "text": "Security operations handbook covers incident escalation and log monitoring."
+    },
+    {
+      "id": "platform",
+      "text": "Platform guidelines cover Kubernetes deployment and rollout health."
+    },
+    {
+      "id": "design",
+      "text": "Design research documents accessibility testing and product interviews."
+    },
+    {
+      "id": "recruitment",
+      "text": "Recruitment guide describes application portal and interview preparation."
+    },
+    {
+      "id": "finance",
+      "text": "Finance policy describes annual budgeting and invoice approval."
+    }
+  ],
+  "queries": [
+    {
+      "query": "incident escalation",
+      "expected": "security"
+    },
+    {
+      "query": "deployment rollout",
+      "expected": "platform"
+    },
+    {
+      "query": "accessibility testing",
+      "expected": "design"
+    },
+    {
+      "query": "application portal",
+      "expected": "recruitment"
+    },
+    {
+      "query": "invoice approval",
+      "expected": "finance"
+    },
+    {
+      "query": "volcanic ash",
+      "expected": null
+    }
+  ]
+}

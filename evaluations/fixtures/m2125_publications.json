@@ -1,0 +1,51 @@
+[
+  {
+    "id": "job_mailto",
+    "html": "<a href=\"mailto:jobs@example.org\">Email job applications</a>",
+    "addresses": [
+      "jobs@example.org"
+    ]
+  },
+  {
+    "id": "plain_purpose",
+    "html": "<p>Recruitment email: careers@example.org</p>",
+    "addresses": [
+      "careers@example.org"
+    ]
+  },
+  {
+    "id": "personal_work",
+    "html": "<a href=\"mailto:someone@example.org\">Apply by email</a>",
+    "addresses": []
+  },
+  {
+    "id": "foreign_inbox",
+    "html": "<p>Recruitment email: jobs@example.net</p>",
+    "addresses": []
+  },
+  {
+    "id": "no_purpose",
+    "html": "<a href=\"mailto:jobs@example.org\">Contact us</a>",
+    "addresses": []
+  },
+  {
+    "id": "negated",
+    "html": "<a href=\"mailto:jobs@example.org\">Do not apply by email</a>",
+    "addresses": []
+  },
+  {
+    "id": "hidden",
+    "html": "<p style=\"display: none\"><a href=\"mailto:jobs@example.org\">Apply by email</a></p>",
+    "addresses": []
+  },
+  {
+    "id": "mail_headers",
+    "html": "<a href=\"mailto:jobs@example.org?cc=another@example.org\">Apply by email</a>",
+    "addresses": []
+  },
+  {
+    "id": "script",
+    "html": "<script>var route = \"mailto:jobs@example.org\"</script>",
+    "addresses": []
+  }
+]

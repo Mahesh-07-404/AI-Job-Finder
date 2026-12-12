@@ -1,0 +1,3 @@
+# M06 low-level design
+
+The composition roots install structured logging, the metrics registry and optional tracing. FastAPI middleware binds request and correlation identifiers. SQLAlchemy instruments operation categories, transactions and connection pools. Worker execution restores the durable trace parent, binds execution identifiers and records attempts, timeouts, retries and durations. Maintenance publishes queue depth, failed-task counts and lease recoveries. The worker exposes a separate registry. Audit records commit with workflow mutations, and the readiness report distinguishes required database availability from optional worker and telemetry status.

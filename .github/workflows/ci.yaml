@@ -1,0 +1,47 @@
+name: Release quality checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked mypy --explicit-package-bases apps sdk database engines providers tests scripts evaluations
+      - run: uv run --locked python -m evaluations.run_release_evaluation
+      - run: uv run --locked python scripts/check_release_gates.py
+      - run: uv run --locked python scripts/test_m04_database.py --restore
+      - run: uv build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @hiring-intelligence/web typecheck
+      - run: pnpm --filter @hiring-intelligence/web lint
+      - run: pnpm --filter @hiring-intelligence/web test
+      - run: pnpm --filter @hiring-intelligence/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @hiring-intelligence/web test:e2e
+      - run: pnpm --filter @hiring-intelligence/web build
+      - run: pnpm audit --audit-level high
+      - run: docker compose config --quiet
+      - run: uv run --locked python scripts/smoke_release.py
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "${{ github.workspace }}:/repo" zricethezav/gitleaks:v8.28.0 git /repo --redact

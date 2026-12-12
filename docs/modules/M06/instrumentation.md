@@ -1,0 +1,3 @@
+# M06 instrumentation
+
+FastAPI records bounded route metrics and correlation IDs. SQLAlchemy records database operation categories and pool pressure. The asyncio worker reports execution status, duration, queue wait, retries, timeouts, cancellations and stale lease recoveries. Its dedicated endpoint exposes the worker's process registry. Database maintenance provides queue depth and failed-task counts. HTTP and private Storage retain their observation helpers. Readiness checks database schema availability, recent optional worker activity and telemetry state. Keep inputs, SQL text and credentials out of logs and metric labels.

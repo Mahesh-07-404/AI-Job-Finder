@@ -1,0 +1,1 @@
+"""Approved research source adapters."""

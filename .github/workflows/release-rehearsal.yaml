@@ -1,0 +1,52 @@
+name: Release rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: "Validation scope. Production gate never deploys from this workflow."
+        required: true
+        type: choice
+        default: rehearsal
+        options: [rehearsal, production-gate]
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked
+      - run: uv run --locked python scripts/check_release_gates.py
+      - run: uv run --locked python -m evaluations.run_release_evaluation
+      - run: uv run --locked python scripts/test_m04_database.py --restore
+      - run: uv run --locked python scripts/smoke_release.py
+      - run: uv build --wheel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-rehearsal-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+  confirm-production-gates:
+    if: ${{ inputs.gate == 'production-gate' }}
+    needs: rehearse
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked
+      - run: uv run --locked python scripts/check_release_gates.py --require-ready
