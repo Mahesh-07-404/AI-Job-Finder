@@ -1,9 +1,11 @@
 **
 !pyproject.toml
 !uv.lock
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
 !apps/
 !apps/**
-apps/web
 !sdk/
 !sdk/**
 **/__pycache__/
@@ -15,3 +17,11 @@ apps/web
 !engines/**
 !providers/
 !providers/**
+
+# The classic builder uses this file for both Dockerfiles.
+**/.env*
+**/node_modules
+**/.next
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
