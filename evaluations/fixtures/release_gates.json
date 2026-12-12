@@ -45,12 +45,12 @@
     {
       "id": "deployment",
       "status": "blocked",
-      "reason": "Local build validation is separate from an approved staging target and configured repository protection."
+      "reason": "Local API, frontend and PostgreSQL-backed worker container rehearsals passed. Approved staging and configured repository protection remain open."
     },
     {
       "id": "recovery",
       "status": "fixture_verified",
-      "reason": "Disposable recovery can be rehearsed; hosted database, Storage and disaster recovery targets remain unverified."
+      "reason": "Disposable PostgreSQL restore preserved fixture counts and runtime privileges. Hosted database, Storage and disaster recovery targets remain unverified."
     },
     {
       "id": "communication",

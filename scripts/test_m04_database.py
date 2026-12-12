@@ -84,12 +84,58 @@ def verify_restore(name: str) -> None:
     )
 
 
+def verify_worker(name: str, image: str, test_env: dict[str, str]) -> None:
+    worker = f"{name}-worker"
+    docker(
+        "run",
+        "-d",
+        "--name",
+        worker,
+        "--network",
+        f"container:{name}",
+        "-e",
+        "APP_ENV=development",
+        "-e",
+        "WORKER_ENABLED=true",
+        "-e",
+        "WORKER_POLL_INTERVAL_SECONDS=0.2",
+        "-e",
+        "WORKER_HEARTBEAT_SECONDS=1",
+        "-e",
+        "DB_CONNECTION_MODE=local",
+        "-e",
+        "DATABASE_URL=postgresql://m04_fixture:m04-runtime-fixture"
+        "@127.0.0.1:5432/postgres",
+        image,
+        "python",
+        "-m",
+        "apps.worker",
+    )
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "evaluations.worker_release_smoke"],
+            cwd=ROOT,
+            check=True,
+            env=test_env,
+        )
+    except subprocess.CalledProcessError:
+        subprocess.run(
+            ["docker", "logs", "--tail", "30", worker], cwd=ROOT, check=False
+        )
+        raise
+    finally:
+        docker("rm", "-f", worker)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--restore", action="store_true", help="Verify an isolated dump restore."
     )
     parser.add_argument("--retrieval-benchmark", action="store_true")
+    parser.add_argument(
+        "--worker-image", help="API image to run as an isolated worker."
+    )
     options = parser.parse_args()
     name = f"hiring-m04-{uuid4().hex[:12]}"
     docker(
@@ -196,6 +242,8 @@ def main() -> None:
             )
         if options.restore:
             verify_restore(name)
+        if options.worker_image:
+            verify_worker(name, options.worker_image, test_env)
     finally:
         docker("stop", name)
 

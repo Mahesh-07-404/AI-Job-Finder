@@ -41,7 +41,9 @@ jobs:
       - run: uv sync --locked
       - run: uv run --locked python scripts/check_release_gates.py
       - run: uv run --locked python -m evaluations.run_release_evaluation
-      - run: uv run --locked python scripts/test_m04_database.py --restore
+      - name: Build worker rehearsal image
+        run: docker build -f infrastructure/docker/api.Dockerfile -t hiring-release-worker:rehearsal .
+      - run: uv run --locked python scripts/test_m04_database.py --restore --worker-image hiring-release-worker:rehearsal
       - run: uv run --locked python scripts/smoke_release.py
       - run: uv build --wheel
       - uses: actions/upload-artifact@v4

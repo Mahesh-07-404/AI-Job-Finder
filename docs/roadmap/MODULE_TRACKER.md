@@ -103,5 +103,5 @@ Dependencies use module numbers. Gates come from the blueprint with the draft-on
 | M50 | Security & privacy validation | All relevant | Threat model, policy and data deletion tests pass. | Local defensive review baseline. Production release gate open. |
 | M51 | AI evaluation & benchmark | 28,34 | Gold dataset; report coverage and error metrics. | Synthetic evaluation baseline verified. Live model and retrieval metrics open. |
 | M52 | Performance optimization | 51 | Measured latency, cost and retry improvements. | Measured discovery-ranking optimization verified. Full-stack performance open. |
-| M53 | CI/CD & deployment | 44–52 | Reproducible build, backup/restore and rollback. | Local container and database restore rehearsal verified. Hosted staging open. |
+| M53 | CI/CD & deployment | 44–52 | Reproducible build, backup/restore and rollback. | Local API, web, worker and database restore rehearsals verified. Hosted staging and recovery open. |
 | M54 | Production readiness | 50–53 | End-to-end acceptance and documented limitations. | Final reconciliation recorded. Production release blocked. |

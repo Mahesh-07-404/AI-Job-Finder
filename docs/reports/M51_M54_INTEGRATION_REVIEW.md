@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | M51 | Versioned gold runner, four test groups and 20 passed synthetic cases | Live models, retrieval evaluation and representative datasets |
 | M52 | Measured skill-ranking optimization with identical output | Production-shaped latency and live provider costs |
-| M53 | CI, local container rehearsal, standalone frontend and disposable restore | Hosted staging, external CI execution and operator-approved deployment |
+| M53 | CI, local API, frontend and worker container rehearsal, and disposable restore | Hosted staging, external CI execution and operator-approved deployment |
 | M54 | M01–M54 reconciliation, release evidence and a fail-closed gate | Production acceptance |
 
 No hosted services, release tags or remote environments were changed. No schema migration was added in this milestone.
@@ -31,3 +31,5 @@ No hosted services, release tags or remote environments were changed. No schema 
 The CI and manual rehearsal workflows were added or updated in the repository. GitHub Actions was not invoked externally. No release tag, image publication or deployment was performed.
 
 The follow-up [disposable retrieval benchmark](FINAL_RETRIEVAL_BENCHMARK.md) passed with 249 database tests and preserved owner isolation in both retrieval modes.
+
+The worker container rehearsal passed after applying all eleven migrations and running 249 tests and a disposable restore. The API rejected an unauthenticated submission, returned HTTP 202 for the authorized fixture, persisted the expected result of 22 and reported the worker healthy at `/ready`. The release workflow now builds the worker image and runs this check with disposable PostgreSQL.
